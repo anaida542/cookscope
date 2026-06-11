@@ -1,0 +1,30 @@
+﻿{
+    "name":  "diploma-recipe-app",
+    "version":  "1.0.0",
+    "description":  "Educational web app for recipe search with local Ukrainian recipe dataset",
+    "main":  "backend/server.js",
+    "scripts":  {
+                    "start":  "node backend/server.js",
+                    "dev":  "nodemon backend/server.js",
+                    "db:init":  "node scripts/init-mysql.js",
+                    "db:migrate":  "node scripts/migrate-json-to-mysql.js"
+                },
+    "keywords":  [
+                     "recipes",
+                     "express",
+                     "ukrainian",
+                     "diploma"
+                 ],
+    "author":  "",
+    "license":  "MIT",
+    "dependencies":  {
+                         "cors":  "^2.8.5",
+                         "dotenv":  "^16.4.7",
+                         "express":  "^4.21.2",
+                         "mysql2":  "^3.12.0"
+                     },
+    "devDependencies":  {
+                            "nodemon":  "^3.1.9"
+                        }
+}
+

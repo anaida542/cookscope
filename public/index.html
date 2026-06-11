@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CookScope - Рецепти для натхнення</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="/">CookScope</a>
+      <nav class="nav-links">
+        <a href="/catalog">Каталог</a>
+        <a href="/favorites">Обране</a>
+        <a id="account-indicator" class="account-indicator logged-out" href="/account">Увійти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <h1>Знайдіть рецепт під будь-який запит за секунди</h1>
+        <a class="btn" href="/catalog">Перейти до каталогу</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Популярні рецепти</h2>
+          <a class="link-btn" href="/catalog">Дивитися всі</a>
+        </div>
+        <div id="popular-grid" class="recipes-grid"></div>
+        <p id="popular-empty" class="empty-message hidden">Не вдалося завантажити популярні рецепти.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Нещодавно переглянуті</h2>
+          <a class="link-btn" href="/catalog">До каталогу</a>
+        </div>
+        <div id="recent-grid" class="recipes-grid"></div>
+        <p id="recent-empty" class="empty-message hidden">Ви ще не переглядали рецепти.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/favorites.js"></script>
+  <script src="/assets/js/authIndicator.js"></script>
+  <script src="/assets/js/scrollTopOnPageOpen.js"></script>
+  <script src="/assets/js/disableAutocomplete.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/home.js"></script>
+</body>
+</html>
+

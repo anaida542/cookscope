@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CookScope - Акаунт</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="/">CookScope</a>
+      <nav class="nav-links">
+        <a href="/catalog">Каталог</a>
+        <a href="/favorites">Обране</a>
+        <a id="account-indicator" class="account-indicator logged-out" href="/account">Увійти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container account-page">
+      <div class="account-page-head">
+        <img id="account-header-avatar" class="account-header-avatar hidden" alt="Фото профілю" />
+        <div class="account-head-meta">
+          <h1 class="page-title">Акаунт</h1>
+          <div id="account-follow-stats" class="account-follow-stats hidden">
+            <button id="account-followers-link" class="account-follow-link" type="button">
+              Підписники: <span id="account-followers-count">0</span>
+            </button>
+            <button id="account-following-link" class="account-follow-link" type="button">
+              Підписки: <span id="account-following-count">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <p id="account-status" class="page-description">Створіть акаунт або увійдіть, щоб зберігати обране та ставити оцінки.</p>
+
+      <div id="auth-panel" class="account-card account-single hidden">
+        <h3 id="auth-title">Реєстрація</h3>
+
+        <form id="auth-form" class="account-form" autocomplete="off">
+          <input id="auth-display-name" type="text" placeholder="Відображуване імʼя" autocomplete="off" required />
+          <input id="auth-email" type="email" placeholder="Email" autocomplete="off" required />
+          <input id="auth-password" type="password" placeholder="Пароль (мін. 6 символів)" autocomplete="new-password" required />
+          <input id="auth-password-confirm" type="password" placeholder="Повторіть пароль" autocomplete="new-password" required />
+          <button id="auth-submit" class="btn" type="submit">Створити акаунт</button>
+        </form>
+
+        <button id="auth-switch" type="button" class="link-btn auth-switch">Вже є акаунт? Увійти</button>
+      </div>
+
+      <div id="account-session" class="account-card hidden">
+        <button id="toggle-profile-edit" class="btn btn-light" type="button">Редагувати профіль</button>
+        <button id="toggle-recipe-create" class="btn" type="button">Створити рецепт</button>
+        <button id="toggle-my-recipes" class="btn btn-light" type="button">Мої рецепти</button>
+        <a class="btn btn-light" href="/users">Пошук учасників</a>
+        <button id="logout-button" class="btn btn-light" type="button">Вийти</button>
+      </div>
+
+      <div id="profile-panel" class="account-card hidden">
+        <div class="panel-head">
+          <h3>Профіль</h3>
+          <button id="close-profile-edit" class="btn btn-light" type="button">Назад</button>
+        </div>
+        <div class="profile-image-preview-wrap">
+          <img id="profile-image-preview" class="profile-image-preview hidden" alt="Фото профілю" />
+          <button id="profile-image-remove" class="profile-image-remove hidden" type="button" aria-label="Видалити фото профілю">&#10005;</button>
+        </div>
+        <form id="profile-form" class="account-form" autocomplete="off">
+          <input id="profile-display-name" type="text" placeholder="Відображуване імʼя" autocomplete="off" />
+          <input id="profile-email" type="email" placeholder="Email" autocomplete="off" required />
+          <label class="profile-setting-toggle" for="profile-hide-favorites">
+            <input id="profile-hide-favorites" type="checkbox" />
+            <span>Приховати список обраного від інших користувачів</span>
+          </label>
+          <div id="profile-image-dropzone" class="image-dropzone">
+            <p id="profile-image-dropzone-text">Перетягніть фото профілю або натисніть кнопку</p>
+            <button id="profile-image-pick" class="btn btn-light" type="button">Вибрати фото</button>
+            <input id="profile-image-file" type="file" accept="image/png,image/jpeg,image/jpg,image/webp,image/gif" class="hidden" />
+          </div>
+          <button id="profile-submit" class="btn" type="submit">Зберегти профіль</button>
+
+          <button id="delete-account-button" class="btn btn-light" type="button">Видалити профіль</button>
+        </form>
+        <p id="profile-feedback" class="empty-message hidden"></p>
+      </div>
+
+      <div id="profile-crop-modal" class="crop-modal hidden">
+        <div class="crop-dialog">
+          <h3>Обрізати фото профілю</h3>
+          <canvas id="profile-crop-canvas" width="320" height="320"></canvas>
+          <label for="profile-crop-zoom">Масштаб</label>
+          <input id="profile-crop-zoom" type="range" min="1" max="3" step="0.01" value="1" />
+          <div class="crop-actions">
+            <button id="profile-crop-cancel" class="btn btn-light" type="button">Скасувати</button>
+            <button id="profile-crop-apply" class="btn" type="button">Застосувати</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="recipe-create-panel" class="account-card hidden">
+        <div class="panel-head">
+          <h3>Додати власний рецепт</h3>
+          <button id="close-recipe-create" class="btn btn-light" type="button">Назад</button>
+        </div>
+
+        <form id="recipe-create-form" class="account-form">
+          <input id="recipe-title" type="text" placeholder="Назва рецепта" required />
+          <div id="recipe-image-dropzone" class="image-dropzone">
+            <p id="recipe-image-dropzone-text">Перетягніть картинку сюди або натисніть кнопку нижче</p>
+            <button id="recipe-image-pick" class="btn btn-light" type="button">Вибрати картинку</button>
+            <input id="recipe-image-file" type="file" accept="image/png,image/jpeg,image/jpg,image/webp,image/gif" class="hidden" />
+          </div>
+          <img id="recipe-image-preview" class="recipe-image-preview hidden" alt="Превʼю зображення рецепта" />
+          <input id="recipe-time" type="number" min="1" placeholder="Час приготування (хв)" />
+          <input id="recipe-servings" type="number" min="1" placeholder="Кількість порцій" />
+          <select id="recipe-cuisine">
+            <option value="">Кухня (оберіть одну)</option>
+            <option value="ukrainian">Українська</option>
+            <option value="italian">Італійська</option>
+            <option value="french">Французька</option>
+            <option value="mexican">Мексиканська</option>
+            <option value="american">Американська</option>
+            <option value="japanese">Японська</option>
+            <option value="mediterranean">Середземноморська</option>
+            <option value="thai">Тайська</option>
+            <option value="indian">Індійська</option>
+          </select>
+          <select id="recipe-type">
+            <option value="">Тип страви (оберіть один)</option>
+            <option value="main course">Основна</option>
+            <option value="side dish">Гарнір</option>
+            <option value="dessert">Десерт</option>
+            <option value="salad">Салат</option>
+            <option value="soup">Суп</option>
+            <option value="snack">Закуска</option>
+            <option value="drink">Напій</option>
+          </select>
+          <div id="recipe-diets-select" class="multi-select" data-filter-label="Дієта">
+            <button type="button" class="multi-select-trigger">Дієта</button>
+            <div class="multi-select-menu">
+              <label class="multi-option"><input type="checkbox" name="recipe-diet" value="vegetarian" /> <span>Вегетаріанська</span></label>
+              <label class="multi-option"><input type="checkbox" name="recipe-diet" value="vegan" /> <span>Веганська</span></label>
+              <label class="multi-option"><input type="checkbox" name="recipe-diet" value="gluten free" /> <span>Без глютену</span></label>
+              <label class="multi-option"><input type="checkbox" name="recipe-diet" value="ketogenic" /> <span>Кето</span></label>
+              <label class="multi-option"><input type="checkbox" name="recipe-diet" value="paleo" /> <span>Палео</span></label>
+            </div>
+          </div>
+          <textarea id="recipe-summary" rows="3" placeholder="Короткий опис рецепта"></textarea>
+          <p class="list-editor-title">Інгредієнти</p>
+          <div id="recipe-ingredients-editor" class="list-editor">
+            <div id="recipe-ingredients-list" class="list-editor-list"></div>
+            <div class="list-editor-actions">
+              <button id="recipe-add-ingredient" class="link-btn list-editor-add" type="button">+ Додати інгредієнт</button>
+              <button id="recipe-add-ingredient-section" class="link-btn list-editor-add" type="button">+ Додати розділ</button>
+            </div>
+          </div>
+          <p class="list-editor-title">Кроки приготування</p>
+          <div id="recipe-instructions-editor" class="list-editor">
+            <div id="recipe-instructions-list" class="list-editor-list"></div>
+            <div class="list-editor-actions">
+              <button id="recipe-add-instruction" class="link-btn list-editor-add" type="button">+ Додати крок</button>
+            </div>
+          </div>
+          <input id="recipe-video-url" type="url" placeholder="Посилання на відео (YouTube)" />
+          <button id="recipe-create-submit" class="btn" type="submit">Опублікувати рецепт</button>
+        </form>
+        <p id="recipe-create-feedback" class="empty-message hidden"></p>
+      </div>
+
+      <div id="my-recipes-panel" class="account-card hidden">
+        <div class="panel-head">
+          <h3>Мої рецепти</h3>
+          <button id="close-my-recipes" class="btn btn-light" type="button">Назад</button>
+        </div>
+        <form id="my-recipes-filters-form" class="filters-grid">
+          <input type="text" name="title" placeholder="Пошук за назвою" />
+          <input type="text" name="includeIngredients" placeholder="Інгредієнти (через кому)" />
+          <input type="text" name="excludeIngredients" placeholder="Виключити інгредієнти" />
+
+          <div class="multi-select" data-filter-label="Тип страви">
+            <button type="button" class="multi-select-trigger">Тип страви</button>
+            <div class="multi-select-menu">
+              <label class="multi-option"><input type="checkbox" name="type" value="main course" /> <span>Основна</span></label>
+              <label class="multi-option"><input type="checkbox" name="type" value="side dish" /> <span>Гарнір</span></label>
+              <label class="multi-option"><input type="checkbox" name="type" value="dessert" /> <span>Десерт</span></label>
+              <label class="multi-option"><input type="checkbox" name="type" value="salad" /> <span>Салат</span></label>
+              <label class="multi-option"><input type="checkbox" name="type" value="soup" /> <span>Суп</span></label>
+              <label class="multi-option"><input type="checkbox" name="type" value="snack" /> <span>Закуска</span></label>
+              <label class="multi-option"><input type="checkbox" name="type" value="drink" /> <span>Напій</span></label>
+            </div>
+          </div>
+
+          <div class="multi-select" data-filter-label="Кухня">
+            <button type="button" class="multi-select-trigger">Кухня</button>
+            <div class="multi-select-menu">
+              <label class="multi-option"><input type="checkbox" name="cuisine" value="ukrainian" /> <span>Українська</span></label>
+              <label class="multi-option"><input type="checkbox" name="cuisine" value="italian" /> <span>Італійська</span></label>
+              <label class="multi-option"><input type="checkbox" name="cuisine" value="french" /> <span>Французька</span></label>
+              <label class="multi-option"><input type="checkbox" name="cuisine" value="mexican" /> <span>Мексиканська</span></label>
+              <label class="multi-option"><input type="checkbox" name="cuisine" value="american" /> <span>Американська</span></label>
+              <label class="multi-option"><input type="checkbox" name="cuisine" value="japanese" /> <span>Японська</span></label>
+              <label class="multi-option"><input type="checkbox" name="cuisine" value="mediterranean" /> <span>Середземноморська</span></label>
+              <label class="multi-option"><input type="checkbox" name="cuisine" value="thai" /> <span>Тайська</span></label>
+              <label class="multi-option"><input type="checkbox" name="cuisine" value="indian" /> <span>Індійська</span></label>
+            </div>
+          </div>
+
+          <div class="multi-select" data-filter-label="Дієта">
+            <button type="button" class="multi-select-trigger">Дієта</button>
+            <div class="multi-select-menu">
+              <label class="multi-option"><input type="checkbox" name="diet" value="vegetarian" /> <span>Вегетаріанська</span></label>
+              <label class="multi-option"><input type="checkbox" name="diet" value="vegan" /> <span>Веганська</span></label>
+              <label class="multi-option"><input type="checkbox" name="diet" value="gluten free" /> <span>Без глютену</span></label>
+              <label class="multi-option"><input type="checkbox" name="diet" value="ketogenic" /> <span>Кето</span></label>
+              <label class="multi-option"><input type="checkbox" name="diet" value="paleo" /> <span>Палео</span></label>
+            </div>
+          </div>
+
+          <input type="number" min="1" name="maxReadyTime" placeholder="Макс. час (хв)" />
+          <input type="number" min="1" name="minServings" placeholder="Порцій від" />
+          <input type="number" min="1" name="maxServings" placeholder="Порцій до" />
+
+          <select name="sortBy">
+            <option value="popularity">Сортування: популярність</option>
+            <option value="name">Сортування: назва</option>
+            <option value="time">Сортування: час</option>
+          </select>
+
+          <select name="sortDirection">
+            <option value="desc">За спаданням</option>
+            <option value="asc">За зростанням</option>
+          </select>
+
+          <div class="filters-actions">
+            <button type="submit" class="btn">Застосувати</button>
+            <button type="button" id="my-recipes-reset-filters" class="btn btn-light">Скинути</button>
+          </div>
+        </form>
+        <div id="my-recipes-grid" class="recipes-grid"></div>
+        <p id="my-recipes-empty" class="empty-message hidden">У вас поки немає рецептів.</p>
+        <div id="my-recipes-pagination" class="pagination hidden">
+          <button id="my-recipes-prev" class="btn btn-light" type="button">Назад</button>
+          <div id="my-recipes-page-numbers" class="page-numbers"></div>
+          <label for="my-recipes-page-input" class="page-jump-label">Сторінка</label>
+          <input id="my-recipes-page-input" class="page-input" type="number" min="1" value="1" />
+          <button id="my-recipes-page-go" class="btn btn-light" type="button">Перейти</button>
+          <button id="my-recipes-next" class="btn btn-light" type="button">Далі</button>
+        </div>
+      </div>
+
+      <p id="account-feedback" class="empty-message hidden"></p>
+    </div>
+  </main>
+
+  <div id="recipe-success-modal" class="status-modal hidden">
+    <div class="status-dialog">
+      <h3>Готово</h3>
+      <p id="recipe-success-text">Рецепт успішно створено.</p>
+      <button id="recipe-success-close" class="btn" type="button">Добре</button>
+    </div>
+  </div>
+
+  <div id="delete-profile-modal" class="status-modal hidden">
+    <div class="status-dialog">
+      <h3>&#1042;&#1080;&#1076;&#1072;&#1083;&#1077;&#1085;&#1085;&#1103; &#1087;&#1088;&#1086;&#1092;&#1110;&#1083;&#1102;</h3>
+      <p>&#1042;&#1074;&#1077;&#1076;&#1110;&#1090;&#1100; &#1087;&#1072;&#1088;&#1086;&#1083;&#1100; &#1076;&#1083;&#1103; &#1087;&#1110;&#1076;&#1090;&#1074;&#1077;&#1088;&#1076;&#1078;&#1077;&#1085;&#1085;&#1103;. &#1059;&#1089;&#1110; &#1076;&#1086;&#1076;&#1072;&#1085;&#1110; &#1088;&#1077;&#1094;&#1077;&#1087;&#1090;&#1080; &#1073;&#1091;&#1076;&#1077; &#1074;&#1080;&#1076;&#1072;&#1083;&#1077;&#1085;&#1086; &#1073;&#1077;&#1079; &#1084;&#1086;&#1078;&#1083;&#1080;&#1074;&#1086;&#1089;&#1090;&#1110; &#1074;&#1110;&#1076;&#1085;&#1086;&#1074;&#1083;&#1077;&#1085;&#1085;&#1103;.</p>
+      <input id="delete-profile-password" type="password" autocomplete="new-password" placeholder="&#1055;&#1072;&#1088;&#1086;&#1083;&#1100; &#1076;&#1083;&#1103; &#1087;&#1110;&#1076;&#1090;&#1074;&#1077;&#1088;&#1076;&#1078;&#1077;&#1085;&#1085;&#1103; &#1074;&#1080;&#1076;&#1072;&#1083;&#1077;&#1085;&#1085;&#1103;" />
+      <p id="delete-profile-feedback" class="empty-message hidden"></p>
+      <div class="crop-actions">
+        <button id="delete-profile-cancel" class="btn btn-light" type="button">&#1057;&#1082;&#1072;&#1089;&#1091;&#1074;&#1072;&#1090;&#1080;</button>
+        <button id="delete-profile-confirm" class="btn" type="button">&#1042;&#1080;&#1076;&#1072;&#1083;&#1080;&#1090;&#1080; &#1087;&#1088;&#1086;&#1092;&#1110;&#1083;&#1100;</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="account-follow-list-modal" class="status-modal hidden">
+    <div class="status-dialog follow-list-dialog">
+      <h3 id="account-follow-list-title">Список</h3>
+      <div id="account-follow-list" class="follow-list"></div>
+      <p id="account-follow-list-empty" class="empty-message hidden">Список порожній.</p>
+      <button id="account-follow-list-close" class="btn" type="button">Закрити</button>
+    </div>
+  </div>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/favorites.js"></script>
+  <script src="/assets/js/authIndicator.js"></script>
+  <script src="/assets/js/scrollTopOnPageOpen.js"></script>
+  <script src="/assets/js/disableAutocomplete.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/account.js"></script>
+</body>
+</html>
+

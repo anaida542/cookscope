@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CookScope - Каталог рецептів</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="/">CookScope</a>
+      <nav class="nav-links">
+        <a href="/catalog" class="active">Каталог</a>
+        <a href="/favorites">Обране</a>
+        <a id="account-indicator" class="account-indicator logged-out" href="/account">Увійти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1 class="page-title">Каталог рецептів</h1>
+      <p class="page-description">Використовуйте пошук, фільтри та сортування для підбору рецепта.</p>
+
+      <form id="filters-form" class="filters-grid">
+        <input type="text" name="title" placeholder="Пошук за назвою" />
+        <input type="text" name="includeIngredients" placeholder="Інгредієнти (через кому)" />
+        <input type="text" name="excludeIngredients" placeholder="Виключити інгредієнти" />
+
+        <div class="multi-select" data-filter-label="Тип страви">
+          <button type="button" class="multi-select-trigger">Тип страви</button>
+          <div class="multi-select-menu">
+            <label class="multi-option"><input type="checkbox" name="type" value="main course" /> <span>Основна</span></label>
+            <label class="multi-option"><input type="checkbox" name="type" value="side dish" /> <span>Гарнір</span></label>
+            <label class="multi-option"><input type="checkbox" name="type" value="dessert" /> <span>Десерт</span></label>
+            <label class="multi-option"><input type="checkbox" name="type" value="salad" /> <span>Салат</span></label>
+            <label class="multi-option"><input type="checkbox" name="type" value="soup" /> <span>Суп</span></label>
+            <label class="multi-option"><input type="checkbox" name="type" value="snack" /> <span>Закуска</span></label>
+            <label class="multi-option"><input type="checkbox" name="type" value="drink" /> <span>Напій</span></label>
+          </div>
+        </div>
+
+        <div class="multi-select" data-filter-label="Кухня">
+          <button type="button" class="multi-select-trigger">Кухня</button>
+          <div class="multi-select-menu">
+            <label class="multi-option"><input type="checkbox" name="cuisine" value="ukrainian" /> <span>Українська</span></label>
+            <label class="multi-option"><input type="checkbox" name="cuisine" value="italian" /> <span>Італійська</span></label>
+            <label class="multi-option"><input type="checkbox" name="cuisine" value="french" /> <span>Французька</span></label>
+            <label class="multi-option"><input type="checkbox" name="cuisine" value="mexican" /> <span>Мексиканська</span></label>
+            <label class="multi-option"><input type="checkbox" name="cuisine" value="american" /> <span>Американська</span></label>
+            <label class="multi-option"><input type="checkbox" name="cuisine" value="japanese" /> <span>Японська</span></label>
+            <label class="multi-option"><input type="checkbox" name="cuisine" value="mediterranean" /> <span>Середземноморська</span></label>
+            <label class="multi-option"><input type="checkbox" name="cuisine" value="thai" /> <span>Тайська</span></label>
+            <label class="multi-option"><input type="checkbox" name="cuisine" value="indian" /> <span>Індійська</span></label>
+          </div>
+        </div>
+
+        <div class="multi-select" data-filter-label="Дієта">
+          <button type="button" class="multi-select-trigger">Дієта</button>
+          <div class="multi-select-menu">
+            <label class="multi-option"><input type="checkbox" name="diet" value="vegetarian" /> <span>Вегетаріанська (може містити молочні/яйця)</span></label>
+            <label class="multi-option"><input type="checkbox" name="diet" value="vegan" /> <span>Веганська (тільки рослинна)</span></label>
+            <label class="multi-option"><input type="checkbox" name="diet" value="gluten free" /> <span>Без глютену</span></label>
+            <label class="multi-option"><input type="checkbox" name="diet" value="ketogenic" /> <span>Кето</span></label>
+            <label class="multi-option"><input type="checkbox" name="diet" value="paleo" /> <span>Палео</span></label>
+          </div>
+        </div>
+
+        <input type="number" min="1" name="maxReadyTime" placeholder="Макс. час (хв)" />
+        <input type="number" min="1" name="minServings" placeholder="Порцій від" />
+        <input type="number" min="1" name="maxServings" placeholder="Порцій до" />
+
+        <select name="sortBy">
+          <option value="popularity">Сортування: популярність</option>
+          <option value="name">Сортування: назва</option>
+          <option value="time">Сортування: час</option>
+        </select>
+
+        <select name="sortDirection">
+          <option value="desc">За спаданням</option>
+          <option value="asc">За зростанням</option>
+        </select>
+
+        <div class="filters-actions">
+          <button type="submit" class="btn">Застосувати</button>
+          <button type="button" id="reset-filters" class="btn btn-light">Скинути</button>
+        </div>
+      </form>
+
+      <div id="catalog-loader" class="loader hidden">Завантаження...</div>
+      <div id="catalog-grid" class="recipes-grid"></div>
+      <p id="catalog-empty" class="empty-message hidden">За вашим запитом нічого не знайдено.</p>
+
+      <div class="pagination">
+        <button id="prev-page" class="btn btn-light" type="button">Назад</button>
+        <div id="page-numbers" class="page-numbers"></div>
+        <label for="page-input" class="page-jump-label">Сторінка:</label>
+        <input id="page-input" class="page-input" type="number" min="1" value="1" />
+        <button id="go-page" class="btn btn-light" type="button">Перейти</button>
+        <button id="next-page" class="btn btn-light" type="button">Вперед</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/favorites.js"></script>
+  <script src="/assets/js/authIndicator.js"></script>
+  <script src="/assets/js/scrollTopOnPageOpen.js"></script>
+  <script src="/assets/js/disableAutocomplete.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/catalog.js"></script>
+</body>
+</html>
+

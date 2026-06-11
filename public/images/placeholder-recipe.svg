@@ -1,0 +1,8 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" fill="none">
+  <rect width="600" height="400" fill="#F6E9DD"/>
+  <rect x="170" y="110" width="260" height="180" rx="20" fill="#EAD5C4"/>
+  <circle cx="300" cy="190" r="50" fill="#D96F2B" fill-opacity="0.18"/>
+  <path d="M255 255C271 238 285 230 300 230C315 230 329 238 345 255" stroke="#B9652E" stroke-width="10" stroke-linecap="round"/>
+  <path d="M270 165C280 152 292 145 300 145C308 145 320 152 330 165" stroke="#B9652E" stroke-width="10" stroke-linecap="round"/>
+  <text x="300" y="330" text-anchor="middle" fill="#8A5A3B" font-family="Arial, sans-serif" font-size="28" font-weight="700">Немає фото рецепта</text>
+</svg>

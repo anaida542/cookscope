@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CookScope - Учасники</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="/">CookScope</a>
+      <nav class="nav-links">
+        <a href="/catalog">Каталог</a>
+        <a href="/favorites">Обране</a>
+        <a id="account-indicator" class="account-indicator logged-out" href="/account">Увійти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-head">
+        <h1>Пошук учасників</h1>
+      </div>
+      <div class="filters-grid">
+        <input id="users-search-input" type="search" placeholder="Пошук за імʼям" />
+        <button id="users-search-button" class="btn" type="button">Знайти</button>
+      </div>
+      <div id="users-grid" class="users-grid"></div>
+      <p id="users-empty" class="empty-message hidden">Нічого не знайдено.</p>
+      <div id="users-pagination" class="pagination hidden">
+        <button id="users-prev-page" class="btn btn-light" type="button">Назад</button>
+        <div id="users-page-numbers" class="page-numbers"></div>
+        <label for="users-page-input" class="page-jump-label">Сторінка:</label>
+        <input id="users-page-input" class="page-input" type="number" min="1" value="1" />
+        <button id="users-go-page" class="btn btn-light" type="button">Перейти</button>
+        <button id="users-next-page" class="btn btn-light" type="button">Вперед</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/favorites.js"></script>
+  <script src="/assets/js/authIndicator.js"></script>
+  <script src="/assets/js/scrollTopOnPageOpen.js"></script>
+  <script src="/assets/js/disableAutocomplete.js"></script>
+  <script src="/assets/js/users.js"></script>
+</body>
+</html>
+
